@@ -1,0 +1,34 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{91457EB4-04AF-4A5C-BEDF-47087C345CB9}") = "SalesCopilot.AppHost", "SalesCopilot.AppHost\SalesCopilot.AppHost.csproj", "{926336CA-4A72-4DE0-8902-0AD157183DD0}"
+EndProject
+Project("{91457EB4-04AF-4A5C-BEDF-47087C345CB9}") = "SalesCopilot.ServiceDefaults", "SalesCopilot.ServiceDefaults\SalesCopilot.ServiceDefaults.csproj", "{44C586D3-1AFD-426D-8A2E-177804F41321}"
+EndProject
+Project("{91457EB4-04AF-4A5C-BEDF-47087C345CB9}") = "SalesCopilot.Web", "SalesCopilot.Web\SalesCopilot.Web.csproj", "{00A0C3D7-98A7-44D1-B710-542D66633FF5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{926336CA-4A72-4DE0-8902-0AD157183DD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{926336CA-4A72-4DE0-8902-0AD157183DD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{926336CA-4A72-4DE0-8902-0AD157183DD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{926336CA-4A72-4DE0-8902-0AD157183DD0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44C586D3-1AFD-426D-8A2E-177804F41321}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44C586D3-1AFD-426D-8A2E-177804F41321}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44C586D3-1AFD-426D-8A2E-177804F41321}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44C586D3-1AFD-426D-8A2E-177804F41321}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00A0C3D7-98A7-44D1-B710-542D66633FF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00A0C3D7-98A7-44D1-B710-542D66633FF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00A0C3D7-98A7-44D1-B710-542D66633FF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00A0C3D7-98A7-44D1-B710-542D66633FF5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
