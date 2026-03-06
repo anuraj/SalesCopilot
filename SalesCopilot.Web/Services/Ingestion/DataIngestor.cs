@@ -27,7 +27,7 @@ public class DataIngestor(
             writer: writer,
             loggerFactory: loggerFactory);
 
-        await foreach (var result in pipeline.ProcessAsync(directory, searchPattern))
+        await foreach (var result in pipeline.ProcessAsync(directory, searchPattern, SearchOption.AllDirectories))
         {
             logger.LogInformation("Completed processing '{id}'. Succeeded: '{succeeded}'.", result.DocumentId, result.Succeeded);
         }

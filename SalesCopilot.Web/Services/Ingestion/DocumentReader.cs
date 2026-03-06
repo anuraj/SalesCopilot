@@ -6,6 +6,8 @@ internal sealed class DocumentReader(DirectoryInfo rootDirectory) : IngestionDoc
 {
     private readonly MarkdownReader _markdownReader = new();
     private readonly MarkItDownMcpReader _pdfReader = new(mcpServerUri: GetMarkItDownMcpServerUrl());
+    private readonly WordReader _wordReader = new();
+    private readonly PowerPointReader _powerPointReader = new();
 
     public override Task<IngestionDocument> ReadAsync(FileInfo source, string identifier, string? mediaType = null, CancellationToken cancellationToken = default)
     {
@@ -24,6 +26,8 @@ internal sealed class DocumentReader(DirectoryInfo rootDirectory) : IngestionDoc
         {
             "application/pdf" => _pdfReader.ReadAsync(source, identifier, mediaType, cancellationToken),
             "text/markdown" => _markdownReader.ReadAsync(source, identifier, mediaType, cancellationToken),
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document" => _wordReader.ReadAsync(source, identifier, mediaType, cancellationToken),
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation" => _powerPointReader.ReadAsync(source, identifier, mediaType, cancellationToken),
             _ => throw new InvalidOperationException($"Unsupported media type '{mediaType}'"),
         };
 
