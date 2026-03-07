@@ -4,7 +4,8 @@ using DocumentFormat.OpenXml.Wordprocessing;
 
 internal sealed class WordReader : IngestionDocumentReader
 {
-    public override Task<IngestionDocument> ReadAsync(Stream source, string identifier, string mediaType, CancellationToken cancellationToken = default)
+    public override Task<IngestionDocument> ReadAsync(Stream source, string identifier, string mediaType, 
+        CancellationToken cancellationToken = default)
     {
         using WordprocessingDocument wordDoc = WordprocessingDocument.Open(source, false);
         var body = wordDoc.MainDocumentPart!.Document!.Body;

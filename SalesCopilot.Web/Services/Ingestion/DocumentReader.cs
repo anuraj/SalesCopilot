@@ -8,7 +8,18 @@ internal sealed class DocumentReader(DirectoryInfo rootDirectory) : IngestionDoc
     private readonly MarkItDownMcpReader _pdfReader = new(mcpServerUri: GetMarkItDownMcpServerUrl());
     private readonly WordReader _wordReader = new();
     private readonly PowerPointReader _powerPointReader = new();
-
+    public override Task<IngestionDocument> ReadAsync(Stream source, string identifier,
+        string mediaType, CancellationToken cancellationToken = default)
+    => mediaType switch
+    {
+        "application/pdf" => _pdfReader.ReadAsync(source, identifier, mediaType, cancellationToken),
+        "text/markdown" => _markdownReader.ReadAsync(source, identifier, mediaType, cancellationToken),
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document" =>
+            _wordReader.ReadAsync(source, identifier, mediaType, cancellationToken),
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation" =>
+            _powerPointReader.ReadAsync(source, identifier, mediaType, cancellationToken),
+        _ => throw new InvalidOperationException($"Unsupported media type '{mediaType}'"),
+    };
     public override Task<IngestionDocument> ReadAsync(FileInfo source, string identifier, string? mediaType = null, CancellationToken cancellationToken = default)
     {
         if (Path.IsPathFullyQualified(identifier))
@@ -21,15 +32,7 @@ internal sealed class DocumentReader(DirectoryInfo rootDirectory) : IngestionDoc
         return base.ReadAsync(source, identifier, mediaType, cancellationToken);
     }
 
-    public override Task<IngestionDocument> ReadAsync(Stream source, string identifier, string mediaType, CancellationToken cancellationToken = default)
-        => mediaType switch
-        {
-            "application/pdf" => _pdfReader.ReadAsync(source, identifier, mediaType, cancellationToken),
-            "text/markdown" => _markdownReader.ReadAsync(source, identifier, mediaType, cancellationToken),
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document" => _wordReader.ReadAsync(source, identifier, mediaType, cancellationToken),
-            "application/vnd.openxmlformats-officedocument.presentationml.presentation" => _powerPointReader.ReadAsync(source, identifier, mediaType, cancellationToken),
-            _ => throw new InvalidOperationException($"Unsupported media type '{mediaType}'"),
-        };
+
 
     private static string? GetCustomMediaType(FileInfo source)
         => source.Extension switch

@@ -4,7 +4,8 @@ using DocumentFormat.OpenXml.Drawing;
 
 internal sealed class PowerPointReader : IngestionDocumentReader
 {
-    public override Task<IngestionDocument> ReadAsync(Stream source, string identifier, string mediaType, CancellationToken cancellationToken = default)
+    public override Task<IngestionDocument> ReadAsync(Stream source, string identifier, 
+        string mediaType, CancellationToken cancellationToken = default)
     {
         using PresentationDocument pptDoc = PresentationDocument.Open(source, false);
         var presentationPart = pptDoc.PresentationPart;
