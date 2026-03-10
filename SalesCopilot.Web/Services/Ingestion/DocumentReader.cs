@@ -5,7 +5,7 @@ namespace SalesCopilot.Web.Services.Ingestion;
 internal sealed class DocumentReader(DirectoryInfo rootDirectory) : IngestionDocumentReader
 {
     private readonly MarkdownReader _markdownReader = new();
-    private readonly MarkItDownMcpReader _pdfReader = new(mcpServerUri: GetMarkItDownMcpServerUrl());
+    private readonly PdfPigReader _pdfReader = new();
     private readonly WordReader _wordReader = new();
     private readonly PowerPointReader _powerPointReader = new();
     public override Task<IngestionDocument> ReadAsync(Stream source, string identifier,
@@ -32,18 +32,10 @@ internal sealed class DocumentReader(DirectoryInfo rootDirectory) : IngestionDoc
         return base.ReadAsync(source, identifier, mediaType, cancellationToken);
     }
 
-
-
     private static string? GetCustomMediaType(FileInfo source)
         => source.Extension switch
         {
             ".md" => "text/markdown",
             _ => null
         };
-
-    private static Uri GetMarkItDownMcpServerUrl()
-    {
-        var markItDownMcpUrl = $"{Environment.GetEnvironmentVariable("MARKITDOWN_MCP_URL")}/mcp";
-        return new Uri(markItDownMcpUrl);
-    }
 }
